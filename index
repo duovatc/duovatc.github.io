@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edirne & Hatay – Karşılaştırmalı Şehir Analizi</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&display=swap');
+
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1b2d42;
+    --navy-light: #253f5c;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-pale: #f5e6b8;
+    --cream: #f8f4ec;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #3d3d5c;
+    --accent-red: #c0392b;
+    --accent-green: #1a6b3c;
+    --shadow: 0 8px 32px rgba(13,27,42,0.35);
+    --shadow-card: 0 4px 20px rgba(13,27,42,0.18);
+    --radius: 14px;
+    --transition: 0.55s cubic-bezier(0.77,0,0.175,1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    font-family: 'Lato', Georgia, serif;
+    background: var(--navy);
+  }
+
+  /* ── SLIDE CONTAINER ── */
+  #presentation {
+    width: 100vw; height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 60px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(60px);
+    transition: opacity var(--transition), transform var(--transition);
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(0);
+  }
+
+  .slide.exit-left {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+
+  /* ── BACKGROUNDS ── */
+  .bg-cover {
+    background:
+      linear-gradient(145deg, #0a1628 0%, #1b2d42 45%, #0d2137 75%, #1a1010 100%);
+  }
+
+  .bg-edirne {
+    background: linear-gradient(160deg, #0d1b2a 0%, #112236 50%, #0a1a1a 100%);
+  }
+
+  .bg-hatay {
+    background: linear-gradient(160deg, #1a0d0a 0%, #2d1208 50%, #3b1a0d 100%);
+  }
+
+  .bg-compare {
+    background: linear-gradient(160deg, #0d1b2a 0%, #1a1030 50%, #0d1b2a 100%);
+  }
+
+  .bg-end {
+    background: linear-gradient(145deg, #0a1628 0%, #1b1b3a 50%, #0d1b2a 100%);
+  }
+
+  /* decorative orb */
+  .slide::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .bg-cover::before { background: var(--gold); top: -100px; right: -100px; }
+  .bg-edirne::before { background: #4a9eff; bottom: -100px; left: -80px; }
+  .bg-hatay::before { background: #ff6b35; bottom: -100px; right: -80px; }
+  .bg-compare::before { background: #9b59b6; top: -100px; left: 50%; transform: translateX(-50%); }
+  .bg-end::before { background: var(--gold); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+  /* ── ORNAMENTAL BORDER ── */
+  .slide-inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  /* ── TYPOGRAPHY ── */
+  .slide-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    opacity: 0.9;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(26px, 3.5vw, 46px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 18px;
+  }
+
+  h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(16px, 2vw, 24px);
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  p, li {
+    font-family: 'Lato', sans-serif;
+    font-size: clamp(13px, 1.4vw, 17px);
+    line-height: 1.75;
+    color: rgba(255,255,255,0.82);
+  }
+
+  .subtitle {
+    font-size: clamp(14px, 1.8vw, 22px);
+    color: var(--gold-pale);
+    font-style: italic;
+    margin-bottom: 30px;
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  /* ── GOLD DIVIDER ── */
+  .divider {
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+    border-radius: 2px;
+    margin: 16px 0 24px;
+  }
+
+  .divider.center { margin: 16px auto 24px; }
+
+  /* ── CARDS ── */
+  .card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    backdrop-filter: blur(8px);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.2s;
+  }
+
+  .card:hover { transform: translateY(-2px); }
+
+  .card-grid {
+    display: grid;
+    gap: 16px;
+  }
+
+  .card-grid-2 { grid-template-columns: 1fr 1fr; }
+  .card-grid-3 { grid-template-columns: 1fr 1fr 1fr; }
+
+  /* ── STAT BOX ── */
+  .stat-box {
+    text-align: center;
+    padding: 24px 18px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: var(--radius);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 3.5vw, 52px);
+    font-weight: 900;
+    color: var(--gold-light);
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── CITY TAG HEADER ── */
+  .city-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 30px;
+    padding: 6px 20px;
+    margin-bottom: 20px;
+  }
+
+  .city-tag .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+  }
+
+  .edirne-dot { background: #4a9eff; }
+  .hatay-dot  { background: #ff6b35; }
+
+  .city-tag span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+
+  .compare-table thead tr {
+    background: linear-gradient(90deg, rgba(201,168,76,0.3), rgba(201,168,76,0.15));
+  }
+
+  .compare-table th {
+    padding: 14px 18px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-align: left;
+    border-bottom: 2px solid rgba(201,168,76,0.4);
+  }
+
+  .compare-table td {
+    padding: 13px 18px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.82);
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+
+  .compare-table tbody tr { background: rgba(255,255,255,0.04); }
+  .compare-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.07); }
+  .compare-table tbody tr:hover { background: rgba(201,168,76,0.08); }
+
+  .compare-table td:first-child {
+    font-weight: 700;
+    color: var(--gold-pale);
+    width: 22%;
+  }
+
+  /* ── HIGHLIGHT BAR ── */
+  .highlight-bar {
+    background: linear-gradient(90deg, rgba(201,168,76,0.25), transparent);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 20px;
+    margin: 8px 0;
+  }
+
+  /* ── PRO/CON LIST ── */
+  .pro-con-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .pro-list, .con-list { list-style: none; }
+
+  .pro-list li::before {
+    content: '✦ ';
+    color: #2ecc71;
+    font-weight: 700;
+  }
+
+  .con-list li::before {
+    content: '✦ ';
+    color: #e74c3c;
+    font-weight: 700;
+  }
+
+  .pro-list li, .con-list li {
+    padding: 5px 0;
+    font-size: 14px;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 8px 0;
+  }
+
+  .score-label {
+    width: 160px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.75);
+    flex-shrink: 0;
+  }
+
+  .score-bar-bg {
+    flex: 1;
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1.2s ease;
+  }
+
+  .bar-edirne { background: linear-gradient(90deg, #2980b9, #4a9eff); }
+  .bar-hatay  { background: linear-gradient(90deg, #c0392b, #ff6b35); }
+
+  .score-val {
+    width: 36px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-light);
+    text-align: right;
+  }
+
+  /* ── COVER ── */
+  .cover-ornament {
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, rgba(201,168,76,0.25), rgba(201,168,76,0.05), rgba(201,168,76,0.25));
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: spin 20s linear infinite;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  @keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .cover-inner {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-cities {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+  }
+
+  .city-pill {
+    padding: 10px 28px;
+    border-radius: 30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .pill-e {
+    background: rgba(74,158,255,0.2);
+    border: 2px solid rgba(74,158,255,0.5);
+    color: #7dc8ff;
+  }
+
+  .pill-h {
+    background: rgba(255,107,53,0.2);
+    border: 2px solid rgba(255,107,53,0.5);
+    color: #ffaa80;
+  }
+
+  .pill-sep {
+    color: var(--gold);
+    font-size: 28px;
+    font-weight: 300;
+  }
+
+  .meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-item { text-align: center; }
+  .meta-item .meta-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .meta-item .meta-val {
+    font-size: 15px;
+    color: rgba(255,255,255,0.85);
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ── NAVIGATION ── */
+  #nav {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    z-index: 100;
+    background: rgba(13,27,42,0.85);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 40px;
+    padding: 10px 22px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  #nav button {
+    background: transparent;
+    border: 1.5px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  #nav button:hover {
+    background: rgba(201,168,76,0.2);
+    border-color: var(--gold);
+    color: var(--white);
+  }
+
+  #nav button:disabled {
+    opacity: 0.25;
+    cursor: default;
+  }
+
+  #fullscreenBtn {
+    background: transparent;
+    border: 1.5px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  #fullscreenBtn:hover {
+    background: rgba(201,168,76,0.2);
+    border-color: var(--gold);
+    color: var(--white);
+    transform: scale(1.1);
+  }
+
+  #slide-counter {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    min-width: 70px;
+    text-align: center;
+    font-family: 'Lato', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  /* ── PROGRESS DOT BAR ── */
+  #progress-dots {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    z-index: 100;
+  }
+
+  .pdot {
+    width: 6px; height: 6px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.2);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .pdot.active {
+    background: var(--gold);
+    height: 16px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  /* ── ICON CIRCLE ── */
+  .icon-badge {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 1.5px solid rgba(201,168,76,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 12px;
+  }
+
+  /* ── FULL CONTENT CARD ── */
+  .content-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .content-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    border-radius: 4px 0 0 4px;
+  }
+
+  /* ── SLIDE-SPECIFIC SCROLLBAR ── */
+  .slide::-webkit-scrollbar { width: 4px; }
+  .slide::-webkit-scrollbar-track { background: transparent; }
+  .slide::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
+
+  /* ── FLOATING VIDEO ── */
+  #floating-video {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 240px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.6), 0 0 0 1.5px rgba(201,168,76,0.35);
+    z-index: 200;
+    background: #000;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  #floating-video:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.7), 0 0 0 2px rgba(201,168,76,0.6);
+  }
+
+  #floating-video iframe {
+    width: 100%;
+    height: 135px;
+    display: block;
+    border: none;
+  }
+
+  #video-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: rgba(13,27,42,0.95);
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+
+  #video-bar span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Lato', sans-serif;
+  }
+
+  #video-toggle {
+    background: transparent;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  #video-toggle:hover {
+    background: rgba(201,168,76,0.2);
+    color: #fff;
+  }
+
+  /* ── FLOATING VIDEO ── */
+  #yt-player {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    width: 240px;
+    height: 135px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid rgba(201,168,76,0.35);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.55);
+    z-index: 200;
+    transition: opacity 0.3s, transform 0.3s;
+    background: #000;
+  }
+
+  #yt-player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  #yt-toggle {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 201;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(13,27,42,0.85);
+    border: 1.5px solid rgba(201,168,76,0.5);
+    color: var(--gold-light);
+    font-size: 11px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  #yt-player:hover + #yt-toggle,
+  #yt-toggle:hover {
+    opacity: 1;
+  }
+
+  #yt-player.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.85);
+  }
+
+  #yt-show-btn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    z-index: 201;
+    background: rgba(13,27,42,0.85);
+    border: 1.5px solid rgba(201,168,76,0.4);
+    color: var(--gold-light);
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-family: 'Lato', sans-serif;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(8px);
+    transition: background 0.2s;
+  }
+
+  #yt-show-btn:hover { background: rgba(201,168,76,0.2); }
+  #yt-show-btn.visible { display: flex; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .slide { padding: 20px 24px; }
+    .card-grid-2 { grid-template-columns: 1fr; }
+    .card-grid-3 { grid-template-columns: 1fr 1fr; }
+    .pro-con-grid { grid-template-columns: 1fr; }
+    .meta-row { gap: 20px; }
+  }
+
+  /* fade-in animation for slide content */
+  .slide.active .slide-inner > * {
+    animation: fadeUp 0.5s ease both;
+  }
+  .slide.active .slide-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .slide.active .slide-inner > *:nth-child(2) { animation-delay: 0.12s; }
+  .slide.active .slide-inner > *:nth-child(3) { animation-delay: 0.19s; }
+  .slide.active .slide-inner > *:nth-child(4) { animation-delay: 0.26s; }
+  .slide.active .slide-inner > *:nth-child(5) { animation-delay: 0.33s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── QUOTE BOX ── */
+  .quote-box {
+    border-left: 3px solid var(--gold);
+    padding: 12px 20px;
+    background: rgba(201,168,76,0.07);
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: rgba(255,255,255,0.8);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 12px 0;
+  }
+
+  /* ── TWO COLUMN TEXT ── */
+  .two-col-text { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width:700px){ .two-col-text { grid-template-columns: 1fr; } }
+
+  /* number highlight */
+  .num-hl {
+    color: var(--gold-light);
+    font-weight: 900;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1em;
+  }
+
+  /* verdict row */
+  .verdict-row {
+    display: flex;
+    gap: 20px;
+  }
+  .verdict-box {
+    flex: 1;
+    text-align: center;
+    padding: 22px 16px;
+    border-radius: var(--radius);
+  }
+  .verdict-e { background: rgba(74,158,255,0.12); border: 1px solid rgba(74,158,255,0.3); }
+  .verdict-h { background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.3); }
+  .verdict-box .vc-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .verdict-box .vc-text { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.65; }
+</style>
+</head>
+<body>
+
+<div id="presentation">
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 1 – KAPAK
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-cover active" id="s1">
+  <div class="cover-ornament"></div>
+  <div class="slide-inner cover-inner">
+    <div class="slide-label">Akademik Şehir Analizi · 2024</div>
+    <div class="cover-cities">
+      <div class="city-pill pill-e">EDİRNE</div>
+      <div class="pill-sep">&</div>
+      <div class="city-pill pill-h">HATAY</div>
+    </div>
+    <h1 style="font-size:clamp(24px,3.5vw,48px);">Tarih, Kültür ve Kalkınma Ekseninde<br>İki Sınır Şehri</h1>
+    <div class="divider center"></div>
+    <p class="subtitle">Karşılaştırmalı Coğrafya, Ekonomi ve Yaşam Kalitesi Araştırması</p>
+    <div class="meta-row">
+      <div class="meta-item"><span class="meta-label">Hazırlayan</span><span class="meta-val">Araştırma Ekibi</span></div>
+      <div class="meta-item"><span class="meta-label">Ders</span><span class="meta-val">Kentsel Coğrafya</span></div>
+      <div class="meta-item"><span class="meta-label">Tarih</span><span class="meta-val">Ocak 2024</span></div>
+      <div class="meta-item"><span class="meta-label">Toplam Slayt</span><span class="meta-val">35</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 2 – İÇİNDEKİLER
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-cover" id="s2">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Genel Bakış</div>
+      <h2>İçindekiler</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <h3 style="color:#7dc8ff;">📘 EDİRNE BÖLÜMÜ (Slayt 3–13)</h3>
+        <ul style="list-style:none;margin-top:10px;">
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">3 – Coğrafi Konum</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">4 – Nüfus ve Demografik Yapı</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">5 – Tarihî Geçmiş</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">6 – Ekonomi ve Sanayi</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">7 – Kültür ve Sanat</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">8 – Turistik Alanlar</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">9 – Eğitim & Üniversiteler</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">10 – Yaşam Tarzı</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">11 – Altyapı & Ulaşım</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">12 – Gastronomi</li>
+          <li style="padding:4px 0;">13 – Genel Özet</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="color:#ffaa80;">📙 HATAY BÖLÜMÜ & KARŞILAŞTIRMA (Slayt 14–35)</h3>
+        <ul style="list-style:none;margin-top:10px;">
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">14–23 – Hatay Bölümü (aynı başlıklar)</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">24 – Nüfus Karşılaştırması</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">25 – Ekonomik Karşılaştırma</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">26 – Turizm Karşılaştırması</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">27 – Yaşam Kalitesi</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">28 – Eğitim Karşılaştırması</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">29 – Kültür Karşılaştırması</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">30 – Altyapı Karşılaştırması</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">31 – Avantajlar</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">32 – Dezavantajlar</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">33 – Genel Değerlendirme</li>
+          <li style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.07);">34 – Özet Tablo</li>
+          <li style="padding:4px 0;">35 – Sonuç</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 3 – EDİRNE COĞRAFİ KONUM
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s3">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 1 / 11</span></div>
+    <h2>Coğrafi Konum</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>Konumsal Özellikler</h3>
+          <p>Edirne, Türkiye'nin en batısında yer alan ve Avrupa ile Asya'yı birbirine bağlayan stratejik öneme sahip bir sınır kentidir. Trakya yarımadasının güneybatısında konumlanan şehir, yaklaşık <span class="num-hl">41°N</span> enlemi ve <span class="num-hl">26°E</span> boylamı üzerinde yer almaktadır.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>Sınırlar</h3>
+          <p>Kuzeyden <span class="num-hl">Bulgaristan</span>, batıdan <span class="num-hl">Yunanistan</span> ile komşu olan Edirne, Türkiye'nin tek üç ülkeyle sınır paylaşan ilidir. Güneydoğusunda Tekirdağ, doğusunda Kırklareli bulunur.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card-grid card-grid-3" style="margin-bottom:16px;">
+          <div class="stat-box"><span class="stat-number">6.099</span><span class="stat-label">km² Yüzölçümü</span></div>
+          <div class="stat-box"><span class="stat-number">3</span><span class="stat-label">Ülke Sınırı</span></div>
+          <div class="stat-box"><span class="stat-number">241</span><span class="stat-label">km Sınır Uzunluğu</span></div>
+        </div>
+        <div class="content-card">
+          <h3>Coğrafi Yapı ve İklim</h3>
+          <p>Büyük Menderes ve Meriç nehirlerinin döküldüğü geniş ovalara ev sahipliği yapan Edirne; Karadeniz'in serin ve yağışlı iklimi ile Akdeniz'in sıcak etkisinin birbirine karıştığı bir geçiş iklimi yaşar. Kışlar soğuk ve karlı, yazlar ise sıcak ve kuraktır.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 4 – EDİRNE NÜFUS
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s4">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 2 / 11</span></div>
+    <h2>Nüfus ve Demografik Yapı</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3" style="margin-bottom:18px;">
+      <div class="stat-box"><span class="stat-number">417 B</span><span class="stat-label">İl Nüfusu (2023)</span></div>
+      <div class="stat-box"><span class="stat-number">179 B</span><span class="stat-label">Merkez İlçe</span></div>
+      <div class="stat-box"><span class="stat-number">68,4</span><span class="stat-label">Kişi/km²</span></div>
+    </div>
+    <div class="card-grid card-grid-2">
+      <div class="content-card">
+        <h3>Demografik Profilr</h3>
+        <p>Edirne'nin nüfusu son on yılda görece sabit seyretmiştir. İl genelinde medyan yaş <span class="num-hl">40,2</span>'dir; bu rakam Türkiye ortalamasının üzerindedir ve kentin nispeten yaşlı bir nüfus yapısına sahip olduğunu göstermektedir. Tarihî süreçte Balkan göçmenleri ve Rum, Ermeni, Yahudi toplulukları şehrin demografisini şekillendirmiş; cumhuriyet döneminde göç dalgaları kentte Türk nüfusunu belirleyici çoğunluğa ulaştırmıştır.</p>
+      </div>
+      <div class="content-card">
+        <h3>Göç Dinamikleri</h3>
+        <p>Edirne, hem iç göç hem de uluslararası göç açısından kritik bir konum taşımaktadır. Son yıllarda sınırın öte yakasından gelen düzensiz göç hareketleri kentin sosyal dokusunu etkilemektedir. Öte yandan üniversite öğrencilerinin yarattığı mevsimsel nüfus dalgalanmaları kent ekonomisini canlandırmaktadır. Kentten İstanbul'a yönelik iç göç de kayda değer düzeydedir.</p>
+      </div>
+    </div>
+    <div class="highlight-bar" style="margin-top:8px;">
+      <p><span class="num-hl">Nüfus Büyümesi:</span> 2013–2023 yılları arasında Edirne nüfusu yalnızca %3,2 büyümüştür; bu oran ulusal ortalamanın önemli ölçüde altında kalmaktadır.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 5 – EDİRNE TARİH
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s5">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 3 / 11</span></div>
+    <h2>Tarihî Geçmiş</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>Antik Dönem – Adrianopolis</h3>
+          <p>Edirne'nin bilinen ilk yerleşim izleri MÖ 2000'lere uzanmaktadır. Roma İmparatoru Hadrianus, MS 125 civarında bugünkü kentin çekirdeğini oluşturan <em>Hadrianopolis</em>'i kurdu. 378 yılındaki ünlü Adrianopolis Muharebesi'nde Gotlar, Roma ordusu karşısında tarihin seyrini değiştiren bir zafer kazandı.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>Osmanlı Dönemi (1361–1453)</h3>
+          <p>Sultan I. Murat tarafından <span class="num-hl">1361</span>'de Osmanlı topraklarına katılan Edirne, İstanbul'un fethine kadar yaklaşık doksan yıl süreyle <strong style="color:var(--gold-light);">Osmanlı İmparatorluğu'nun ikinci başkenti</strong> olarak hizmet verdi. Bu dönemde inşa edilen Selimiye, Üç Şerefeli ve Eski Cami başta olmak üzere pek çok anıtsal yapı kentin siluetini belirledi.</p>
+        </div>
+      </div>
+      <div>
+        <div class="content-card">
+          <h3>Balkan Savaşları ve Kurtuluş</h3>
+          <p>Edirne, Birinci Balkan Savaşı (1912) sırasında işgale uğradı ve Osmanlı kontrolüne 1913'te Enver Paşa komutasında yeniden kavuştu; bu operasyon Türk siyasi tarihinde önemli bir yere sahiptir. İkinci Balkan Savaşı'nın ardından şehir tekrar Osmanlı egemenliğine girdi.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>Cumhuriyet Dönemi</h3>
+          <p>Lozan Antlaşması (1923) ile Türkiye Cumhuriyeti sınırları içinde kalan Edirne, 1934'te Bulgaristan ile yapılan nüfus mübadelesiyle demografik bir dönüşüm geçirdi. Bugün şehir, UNESCO Dünya Mirası listesindeki Selimiye Camii ile uluslararası ölçekte tanınmaktadır.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 6 – EDİRNE EKONOMİ
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s6">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 4 / 11</span></div>
+    <h2>Ekonomi ve Sanayi</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3" style="margin-bottom:18px;">
+      <div class="stat-box"><span class="stat-number">2,1 B$</span><span class="stat-label">Yıllık GSYH (Tahmini)</span></div>
+      <div class="stat-box"><span class="stat-number">38%</span><span class="stat-label">Tarım Payı</span></div>
+      <div class="stat-box"><span class="stat-number">%8,4</span><span class="stat-label">İşsizlik Oranı</span></div>
+    </div>
+    <div class="two-col-text">
+      <div class="content-card">
+        <h3>Tarım ve Hayvancılık</h3>
+        <p>Edirne ekonomisinin temel direği tarımdır. Meriç, Tunca ve Arda nehirlerinin suladığı verimli ovalar; buğday, ayçiçeği, pirinç ve şeker pancarı üretiminde Türkiye'nin önde gelen illeri arasına girmeyi sağlamaktadır. Özellikle <span class="num-hl">ayçiçeği</span> üretiminde Edirne, Türkiye genelinde ilk sıralarda yer alır.</p>
+      </div>
+      <div class="content-card">
+        <h3>Ticaret ve Hizmetler</h3>
+        <p>Kapıkule ve Hamzabeyli sınır kapıları üzerinden gerçekleşen uluslararası kara taşımacılığı, şehir ekonomisine önemli bir katkı sunmaktadır. Transit ticaret, depolama ve lojistik sektörler hızla gelişmektedir. Avrupa ile Türkiye arasındaki ticaretin önemli bir bölümü bu kapılardan geçmektedir.</p>
+      </div>
+      <div class="content-card">
+        <h3>Turizm Gelirleri</h3>
+        <p>Selimiye Camii, Kırkpınar Yağlı Güreşleri ve tarihi çarşıların çekiciliğiyle turizm sektörü son yıllarda belirgin biçimde büyümektedir. Yıllık ziyaretçi sayısı <span class="num-hl">500.000</span>'i aşmıştır.</p>
+      </div>
+      <div class="content-card">
+        <h3>Sanayi Bölgeleri</h3>
+        <p>Edirne Organize Sanayi Bölgesi'nde tekstil, gıda işleme ve ambalaj sanayileri ön plana çıkmaktadır. Yakın dönemde kurulan teknoloji tabanlı küçük ve orta ölçekli işletmeler de dikkat çekmektedir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 7 – EDİRNE KÜLTÜR
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s7">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 5 / 11</span></div>
+    <h2>Kültür ve Sanat</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>🤼 Kırkpınar Yağlı Güreşleri</h3>
+          <p>Edirne'nin en özgün kültürel mirası, <span class="num-hl">660 yılı aşkın</span> geçmişiyle dünyanın en eski spor organizasyonu olma özelliğini koruyan Kırkpınar Yağlı Güreşleri'dir. Her yıl Haziran-Temmuz aylarında Sarayiçi'nde düzenlenen bu etkinlik, UNESCO Somut Olmayan Kültürel Miras listesinde yer almaktadır. Başpehlivanlık unvanı, Türk halk kültüründe son derece prestijli bir konumdadır.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🎶 Müzik ve Halk Sanatları</h3>
+          <p>Edirne, Trakya halk müziğinin kalbi konumundadır. Davul-zurna ekipleri, çiftetelli ve zeybek oyunları kentte yaşatılmaya devam etmektedir. Geleneksel Osmanlı el sanatları arasında hüsn-ü hat, minyatür ve çini sanatı da yaygındır.</p>
+        </div>
+      </div>
+      <div>
+        <div class="content-card">
+          <h3>🕌 Osmanlı Mimari Mirası</h3>
+          <p>Şehrin tarihi dokusu içinde Osmanlı döneminden kalma <span class="num-hl">15'ten fazla cami</span>, 6 bedesten, çok sayıda kervansaray ve hamam yer almaktadır. Mimar Sinan'ın şaheseri olan Selimiye Camii, Osmanlı mimarisinin zirve noktası olarak kabul edilmektedir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>📚 Edebi Hayat ve Festivaller</h3>
+          <p>Trakya Üniversitesi'nin katkısıyla Edirne, öğrenci toplulukları, tiyatro grupları ve kültür dernekleriyle canlı bir kentsel yaşam sürdürmektedir. Her yıl düzenlenen <em>Edirne Kültür ve Sanat Festivali</em> bölge genelinde dikkat çekmektedir.</p>
+        </div>
+        <div class="quote-box">
+          "Edirne; binlerce yıllık tarihinin izlerini taşırken, Kırkpınar güreşleriyle geleceğe aktaran ender şehirlerden biridir."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 8 – EDİRNE TURİSTİK YERLER
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s8">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 6 / 11</span></div>
+    <h2>Turistik Alanlar</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3">
+      <div class="card" style="border-top:3px solid var(--gold);">
+        <div class="icon-badge">🕌</div>
+        <h3>Selimiye Camii</h3>
+        <p>1575'te Mimar Sinan tarafından tamamlanan ve mimarın "ustalık eserim" diye nitelendirdiği Selimiye Camii, UNESCO Dünya Mirası listesindedir. 70,89 m yüksekliğindeki dört minaresi ve 31,28 m çapıyla Türk-İslam mimarisinin en nadide örneklerindendir.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #7dc8ff;">
+        <div class="icon-badge">🏛️</div>
+        <h3>Edirne Arkeoloji Müzesi</h3>
+        <p>Trakya bölgesine ait Tunç Çağı'ndan Osmanlı dönemine uzanan binlerce eseri bünyesinde barındıran müze, Balkan ve Trakya tarihini anlamak isteyen araştırmacılar için vazgeçilmez bir duraktır.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #2ecc71;">
+        <div class="icon-badge">🌿</div>
+        <h3>Sarayiçi ve Tunca Adaları</h3>
+        <p>Meriç ve Tunca nehirlerinin oluşturduğu adacıklar, doğa yürüyüşü, bisiklet parkurları ve piknik alanları sunmaktadır. Kırkpınar güreşlerinin yapıldığı tarihi arenayı da burada görmek mümkündür.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #9b59b6;">
+        <div class="icon-badge">🛒</div>
+        <h3>Ali Paşa Çarşısı</h3>
+        <p>Mimar Sinan'a atfedilen bu kapalı çarşı, Osmanlı ticaret anlayışının bugüne taşınmış özgün bir örneğidir. Yerel baharat, sabun ve el yapımı ürünler burada pazarlanmaktadır.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #e67e22;">
+        <div class="icon-badge">🏥</div>
+        <h3>Beyazıt II Külliyesi</h3>
+        <p>15. yüzyılda inşa edilen bu külliye; cami, imaret, medrese ve Türkiye'nin ilk akıl hastanesini barındırmaktadır. Günümüzde müzeye dönüştürülen bölüm tıp tarihi açısından büyük önem taşır.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #c0392b;">
+        <div class="icon-badge">🌉</div>
+        <h3>Meriç Köprüsü</h3>
+        <p>Osmanlı döneminde ahşap olarak inşa edilip sonradan taşla yenilenen köprü, şehrin en ikonik fotoğraf noktalarından biridir; Meriç nehrinin iki yakasını birleştiren tarihi yapı kentsel bellekte özel bir yere sahiptir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 9 – EDİRNE EĞİTİM
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s9">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 7 / 11</span></div>
+    <h2>Eğitim ve Üniversiteler</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>🎓 Trakya Üniversitesi</h3>
+          <p>1982 yılında kurulan Trakya Üniversitesi, Edirne'nin akademik yaşamının merkezini oluşturmaktadır. Günümüzde <span class="num-hl">~50.000 öğrenci</span>, 17 fakülte ve 3 enstitüyle bölgenin en kapsamlı yükseköğretim kurumudur. Tıp Fakültesi ve Güzel Sanatlar Fakültesi ulusal düzeyde saygınlık kazanmıştır. Trakya Üniversitesi Araştırma Hastanesi, aynı zamanda kentteki sağlık altyapısının bel kemiğini oluşturmaktadır.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>📐 Önemli Bölümler</h3>
+          <ul style="list-style:disc;padding-left:18px;">
+            <li>Tıp Fakültesi (Yüksek tercih puanı)</li>
+            <li>Hukuk Fakültesi</li>
+            <li>Mühendislik Fakültesi</li>
+            <li>Güzel Sanatlar ve Tasarım Fakültesi</li>
+            <li>İktisadi ve İdari Bilimler Fakültesi</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="stat-box" style="margin-bottom:16px;">
+          <span class="stat-number">50 K+</span>
+          <span class="stat-label">Üniversite Öğrenci Sayısı</span>
+        </div>
+        <div class="content-card">
+          <h3>📚 K–12 Eğitim Sistemi</h3>
+          <p>Edirne'de çok sayıda Anadolu Lisesi, Fen Lisesi ve Meslek Lisesi bulunmaktadır. Özellikle Edirne Anadolu Lisesi yüksek başarı oranlarıyla tanınmaktadır. İl genelinde okullaşma oranı Türkiye ortalamasının üzerindedir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🔬 Araştırma ve İnovasyon</h3>
+          <p>Trakya Üniversitesi bünyesindeki araştırma merkezleri; tarım bilimleri, gıda teknolojisi ve çevre mühendisliği alanlarında bölgesel kalkınmaya destek veren projeler yürütmektedir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 10 – EDİRNE YAŞAM TARZI
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s10">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 8 / 11</span></div>
+    <h2>Yaşam Tarzı</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>🏘️ Konut ve Kentsel Yaşam</h3>
+          <p>Edirne, Türkiye'nin İstanbul gibi kalabalık metropollerine kıyasla çok daha sakin ve yaşanabilir bir kent profili çizmektedir. Tarihi kent merkezindeki dar sokaklar ve taş yapılar özgün bir karakter katarken, çeperlerdeki yeni konut alanları modern konforu sunmaktadır. Konut fiyatları ulusal ortalamanın altında seyretmektedir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🍽️ Yemek Kültürü</h3>
+          <p>Edirne mutfağı Trakya'nın bereketli topraklarından beslenmektedir. Ciğer tava, kavala kurabiyesi, deva-ı misk helvası ve tava ciğeri kentin kendine özgü lezzetleri arasında sayılabilir. Öte yandan sınırın ötesindeki Yunan ve Bulgar mutfak kültürleriyle de etkileşim oldukça belirgindir.</p>
+        </div>
+      </div>
+      <div>
+        <div class="content-card">
+          <h3>🏃 Sosyal Yaşam ve Spor</h3>
+          <p>Nehir kıyıları, parklar ve tarihi meydanlar Edirne'lilerin sosyal buluşma noktaları olarak işlev görmektedir. Yağlı güreş kültürü, günlük yaşama da yansımakta; spor salonları ve açık hava antrenmanları yaygın bir hal almaktadır. Öte yandan küçük kafe ve çay bahçeleri de kent yaşamının ayrılmaz bir parçasıdır.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🛍️ Alışveriş ve Ulaşım</h3>
+          <p>Edirne'de büyük alışveriş merkezlerinin yanı sıra Türkiye'nin en eski bedesteni olan tarihi çarşı da hâlâ işlevini sürdürmektedir. Kentin küçük ölçeği, bisiklet ve yaya ulaşımını oldukça pratik kılmaktadır. İstanbul'a mesafesi yaklaşık <span class="num-hl">230 km</span>'dir; otobüs ve tren seferleri düzenli olarak işlemektedir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 11 – EDİRNE ALTYAPI & ULAŞIM
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s11">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 9 / 11</span></div>
+    <h2>Altyapı & Ulaşım</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3">
+      <div class="stat-box"><span class="stat-number">2</span><span class="stat-label">Uluslararası Sınır Kapısı</span></div>
+      <div class="stat-box"><span class="stat-number">D-100</span><span class="stat-label">Ana Karayolu Bağlantısı</span></div>
+      <div class="stat-box"><span class="stat-number">230km</span><span class="stat-label">İstanbul'a Mesafe</span></div>
+    </div>
+    <div class="card-grid card-grid-2" style="margin-top:16px;">
+      <div class="content-card">
+        <h3>🛣️ Kara Ulaşımı</h3>
+        <p>Kapıkule Sınır Kapısı, Avrupa'nın en yoğun kara sınır geçiş noktalarından biridir. D-100 ve O-3 otoyolları Edirne'yi İstanbul ile güvenilir biçimde bağlamaktadır. Şehir içi ulaşım otobüs ve minibüs hatlarıyla sağlanmaktadır.</p>
+      </div>
+      <div class="content-card">
+        <h3>🚂 Demiryolu</h3>
+        <p>Türkiye'nin Avrupa demiryolu bağlantısının geçiş noktası olan Edirne, İstanbul'a düzenli tren seferleriyle bağlıdır. Balkanlar'a uzanan hat üzerinde uluslararası yolcu ve yük taşımacılığı da yapılmaktadır.</p>
+      </div>
+      <div class="content-card">
+        <h3>✈️ Hava Ulaşımı</h3>
+        <p>Edirne'nin kendi havalimanı bulunmamakla birlikte İstanbul Havalimanı (yaklaşık 2,5 saat) ve Tekirdağ Çorlu Havalimanı (yaklaşık 1 saat) alternatif erişim noktalarını sunmaktadır.</p>
+      </div>
+      <div class="content-card">
+        <h3>🌐 Dijital Altyapı</h3>
+        <p>Kentte fiber internet yaygınlığı Türkiye ortalamasına yaklaşmıştır. Trakya Teknopark bünyesinde büyüyen yazılım şirketleri dijital dönüşüme ivme kazandırmaktadır.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 12 – EDİRNE GASTRONOMİ
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s12">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 10 / 11</span></div>
+    <h2>Gastronomi</h2>
+    <div class="divider"></div>
+    <div class="two-col-text">
+      <div>
+        <div class="content-card">
+          <h3>🥩 Ciğer Tava</h3>
+          <p>Edirne'nin adeta sembolü olan ciğer tava; ince dilimlenmiş dana ciğerinin sadece tuz ve karabiberle marine edilip yüksek ateşte kızartılmasından oluşur. Şehrin neredeyse her köşesinde, yüzyıllık ustalara sahip esnaf lokantalarında servis edilir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🍬 Şeker ve Tatlı Kültürü</h3>
+          <p>Deva-ı misk helvası, kavala kurabiyesi ve badem ezmesi Edirne'nin tatlı mirasının temel taşlarıdır. Kapalı çarşıdaki şekerci dükkanları, şehre özgü tatları yüzyıllardır aynı tariflerle üretmektedir.</p>
+        </div>
+      </div>
+      <div>
+        <div class="content-card">
+          <h3>🫒 Bölgesel Lezzetler</h3>
+          <p>Trakya'nın bereketli topraklarında yetişen ürünlere dayanan mutfak; doğal peynir çeşitleri, tahin helvası, ev yapımı reçeller ve ayçiçeği yağıyla hazırlanan yemekleriyle öne çıkmaktadır. Balkan mutfağının etkileri de yerel tariflerde kendini hissettirmektedir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>☕ Kahve ve Çay Kültürü</h3>
+          <p>Türk kahvesi ve çayın yanı sıra tarihi bedestenin çevresindeki meyhaneler ve küçük meyhane tarzı mekânlar, şehrin sosyal yaşamında önemli bir yer tutmaktadır.</p>
+        </div>
+      </div>
+    </div>
+    <div class="highlight-bar" style="margin-top:8px;">
+      <p>📍 <span class="num-hl">Edirne Mutfağının Özü:</span> Sadelik, kalite ve yüzyıllarca değişmeyen geleneksel tarifler bu mutfağın temel felsefesini oluşturur.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 13 – EDİRNE GENEL ÖZET
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-edirne" id="s13">
+  <div class="slide-inner">
+    <div class="city-tag"><div class="dot edirne-dot"></div><span>Edirne · Slayt 11 / 11</span></div>
+    <h2>Edirne – Genel Özet</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3" style="margin-bottom:18px;">
+      <div class="stat-box"><span class="stat-number">2.600+</span><span class="stat-label">Yıllık Tarih</span></div>
+      <div class="stat-box"><span class="stat-number">3</span><span class="stat-label">Ülke Komşusu</span></div>
+      <div class="stat-box"><span class="stat-number">1</span><span class="stat-label">UNESCO Mirası</span></div>
+    </div>
+    <div class="card-grid card-grid-2">
+      <div class="content-card">
+        <h3>Güçlü Yönler</h3>
+        <ul class="pro-list">
+          <li>Osmanlı döneminden kalma zengin mimari miras</li>
+          <li>Avrupa'ya komşu stratejik konum ve sınır ticareti</li>
+          <li>UNESCO Dünya Mirası: Selimiye Camii</li>
+          <li>Trakya Üniversitesi ile genç ve dinamik nüfus</li>
+          <li>Düşük yaşam maliyeti</li>
+          <li>Gelişen turizm sektörü</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h3>Gelişim Alanları</h3>
+        <ul class="con-list">
+          <li>Sınırlı nüfus büyümesi ve genç göçü</li>
+          <li>Sanayileşme düzeyinin görece düşüklüğü</li>
+          <li>Doğrudan hava bağlantısı eksikliği</li>
+          <li>Ekonominin tarıma aşırı bağımlılığı</li>
+          <li>Yazın düşük yaş grubu aktivite imkânları</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote-box" style="margin-top:10px;">
+      Edirne; tarihin, sporun ve doğanın iç içe geçtiği, sakin fakat derin bir kentsel deneyim sunan eşsiz bir Türk şehridir.
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 14 – HATAY GİRİŞ
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s14">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);">
+      <div class="dot hatay-dot"></div><span style="color:#ffaa80;">HATAY · Şehir Tanıtımı</span>
+    </div>
+    <h2 style="font-size:clamp(30px,4vw,56px);">Hatay</h2>
+    <p class="subtitle">Antakya'nın Kadim Mirası – Üç Kıtanın Kesiştiği Nokta</p>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3">
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);">
+        <span class="stat-number" style="color:#ffaa80;">1,68 M</span>
+        <span class="stat-label">Nüfus (2023)</span>
+      </div>
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);">
+        <span class="stat-number" style="color:#ffaa80;">5.403</span>
+        <span class="stat-label">km² Yüzölçümü</span>
+      </div>
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);">
+        <span class="stat-number" style="color:#ffaa80;">5.000+</span>
+        <span class="stat-label">Yıllık Tarih</span>
+      </div>
+    </div>
+    <div class="two-col-text" style="margin-top:18px;">
+      <div class="content-card">
+        <h3 style="color:#ffaa80;">Kimlik</h3>
+        <p>Hatay, Türkiye'nin güney ucunda Suriye sınırına komşu, Akdeniz'e kıyısı olan ve antik Antakya (Antioch) üzerinde yükselen bir ildir. Arap, Türk, Ermeni, Süryani ve Rum kültürlerinin harmanlandığı bu şehir, dünyanın en çeşitli kültürel mozaiklerinden birini temsil etmektedir.</p>
+      </div>
+      <div class="content-card">
+        <h3 style="color:#ffaa80;">Önemi</h3>
+        <p>İpek Yolu'nun kritik kavşaklarından biri olan Hatay; yüzyıllar boyunca Hristiyan, Müslüman ve Yahudi topluluklara kucak açmıştır. UNESCO, Antakya'nın tarihi dokusunu tanımış olup şehir, olağanüstü kültürel sürekliliğiyle akademik çevrelerde geniş ilgi uyandırmaktadır.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 15 – HATAY COĞRAFİ KONUM
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s15">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);"><div class="dot hatay-dot"></div><span style="color:#ffaa80;">Hatay · Slayt 1 / 10</span></div>
+    <h2>Coğrafi Konum</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>Konumsal Özellikler</h3>
+          <p>Hatay, Türkiye'nin en güneyinde yaklaşık <span class="num-hl">36°N</span> enlemi ve <span class="num-hl">36°E</span> boylamında yer almaktadır. İl, Akdeniz'in doğu ucunu oluşturan İskenderun Körfezi'ne kıyıdaşken güneyde Suriye ile uzun bir sınır paylaşmaktadır. Torosların uzantısı olan Amanos Dağları ise batıda doğal bir sınır çizmektedir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>Komşu İller ve Ülkeler</h3>
+          <p>Kuzeyde Osmaniye ve Adana, kuzeybatıda Adıyaman ile Kahramanmaraş, doğu ve güneyinde <span class="num-hl">Suriye</span> ile sınır paylaşan Hatay, Akdeniz'in doğu kıyısında kilit bir konumdadır.</p>
+        </div>
+      </div>
+      <div>
+        <div class="card-grid card-grid-3" style="margin-bottom:16px;">
+          <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">192</span><span class="stat-label">km Kıyı Şeridi</span></div>
+          <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">910m</span><span class="stat-label">Ort. Rakım (dağlık)</span></div>
+          <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">Akdeniz</span><span class="stat-label">İklim Tipi</span></div>
+        </div>
+        <div class="content-card">
+          <h3>Coğrafi Yapı ve İklim</h3>
+          <p>Asi Nehri vadisi, verimli tarım arazileri ve Akdeniz kıyıları Hatay'ın coğrafi çeşitliliğini oluşturmaktadır. İklim belirgin Akdeniz karakterindedir: yazlar uzun, sıcak ve kurak; kışlar ise ılık ve yağışlıdır. Bu iklim, zeytinyağı ve narenciye tarımı için son derece elverişlidir.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 16 – HATAY NÜFUS
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s16">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);"><div class="dot hatay-dot"></div><span style="color:#ffaa80;">Hatay · Slayt 2 / 10</span></div>
+    <h2>Nüfus ve Demografik Yapı</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3" style="margin-bottom:18px;">
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">1,68 M</span><span class="stat-label">İl Nüfusu (2023)</span></div>
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">530 B</span><span class="stat-label">Antakya Nüfusu</span></div>
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">15</span><span class="stat-label">İlçe Sayısı</span></div>
+    </div>
+    <div class="card-grid card-grid-2">
+      <div class="content-card">
+        <h3>Çok Etnikli Yapı</h3>
+        <p>Hatay, Türkiye'nin demografik açıdan en renkli illerinden biridir. Nüfus; Türkler, Araplar (büyük çoğunluğu Sünni ve Alevi), Ermeniler, Rum Ortodokslar ve Süryani Hristiyanlardan oluşmaktadır. Bu çeşitlilik, günlük yaşamda konuşulan dil, mimari doku ve mutfak kültüründe açıkça kendini göstermektedir.</p>
+      </div>
+      <div class="content-card">
+        <h3>Göç ve Mülteci Dinamikleri</h3>
+        <p>Suriye iç savaşının (2011 ve sonrası) yarattığı göç dalgasında Hatay kritik bir geçiş ve yerleşim noktasına dönüşmüştür. Suriyeli mülteci nüfus, ilin demografik yapısı üzerinde kayda değer bir etki bırakmış; yerel hizmetler ve ekonomi bu dönüşümden doğrudan etkilenmiştir.</p>
+      </div>
+    </div>
+    <div class="highlight-bar" style="margin-top:8px;">
+      <p><span class="num-hl">Önemli Not:</span> Şubat 2023 Kahramanmaraş-Pazarcık depremleri Hatay'ı derinden sarstı ve geçici nüfus azalmasına yol açtı. Yeniden yapılanma süreci devam etmektedir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 17 – HATAY TARİH
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s17">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);"><div class="dot hatay-dot"></div><span style="color:#ffaa80;">Hatay · Slayt 3 / 10</span></div>
+    <h2>Tarihî Geçmiş</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>Antakya – Medeniyetin Şehri</h3>
+          <p>MÖ 300 yılında Seleukos I Nikator tarafından kurulan Antioch (Antakya), Roma döneminde nüfusu 500.000'e yaklaşan dünyanın üçüncü büyük şehri konumundaydı. Hristiyan dünyası için tarihî önemi büyüktür: "Hristiyan" isminin ilk kez burada kullanıldığı bilinmektedir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>İpek Yolu Kavşağı</h3>
+          <p>Asur, Hitit, Pers, Helenistik, Roma, Bizans, Abbasi, Haçlı ve Osmanlı medeniyetleri sırayla bu topraklara hükmetmiştir. Bu çok katmanlı tarih, Hatay'ı Türkiye'nin arkeolojik ve kültürel açıdan en zengin illerinden biri kılmaktadır.</p>
+        </div>
+      </div>
+      <div>
+        <div class="content-card">
+          <h3>Osmanlı ve Fransız Dönemi</h3>
+          <p>1517'de Osmanlı topraklarına katılan Antakya, Birinci Dünya Savaşı'nın ardından Fransız Suriyesi'ne bağlandı. 1938'de özerk bir İskenderun Sancağı kuruldu. <span class="num-hl">1939</span>'da halkın %65'lik Türk çoğunluğunun oyuyla bölge Türkiye'ye katıldı.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>Cumhuriyet Dönemi</h3>
+          <p>Türk idaresine geçmesinin ardından Hatay, hızlı bir Türkleşme sürecine girdi; ancak yerel topluluklar kendi dini ve kültürel kimliklerini korudu. 2023 depremleri kentteki pek çok tarihi yapıyı büyük ölçüde hasar gördürdü.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 18 – HATAY EKONOMİ
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s18">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);"><div class="dot hatay-dot"></div><span style="color:#ffaa80;">Hatay · Slayt 4 / 10</span></div>
+    <h2>Ekonomi ve Sanayi</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3" style="margin-bottom:18px;">
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">4,8 B$</span><span class="stat-label">Yıllık GSYH (Tahmini)</span></div>
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">25%</span><span class="stat-label">Sanayi Payı</span></div>
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">İskenderun</span><span class="stat-label">Sanayi Merkezi</span></div>
+    </div>
+    <div class="two-col-text">
+      <div class="content-card">
+        <h3>Demir-Çelik ve Ağır Sanayi</h3>
+        <p>İskenderun'daki ICDAS ve İSDEMİR tesisleri, Türkiye'nin en büyük demir-çelik üretim komplekslerini barındırmaktadır. Bu sanayi dalı, Hatay'ın ulusal düzeydeki ekonomik öneminin temel kaynağını oluşturmaktadır. İskenderun Limanı ise bu üretimin ihracat kapısı işlevini üstlenmektedir.</p>
+      </div>
+      <div class="content-card">
+        <h3>Tarım ve Zeytin</h3>
+        <p>Hatay, Türkiye'nin en büyük zeytinyağı üreticilerinden biridir. Narenciye, incir ve taze sebze üretiminde de öne çıkmaktadır. Çiftçiler tarımsal alanda kooperatifleşerek pazar gücü kazanmaktadır.</p>
+      </div>
+      <div class="content-card">
+        <h3>Turizm ve Hizmetler</h3>
+        <p>Tarihi alanlar, gastronomi turizmi ve inanç turizmi Hatay'a her yıl milyonlarca ziyaretçi çekmektedir. Gastronomi sektörü, uluslararası tanınırlığı artan Türk mutfağının lokomotif illerinden biri olma yolunda hızla ilerlemektedir.</p>
+      </div>
+      <div class="content-card">
+        <h3>Sınır Ötesi Ticaret</h3>
+        <p>Cilvegözü-Bab el-Hava sınır kapısı üzerinden Suriye ile sürdürülen ticaret, iç savaşa rağmen insani yardım akışının önemli bir güzergâhı olmaya devam etmektedir. Siyasi istikrarın yeniden tesisiyle bu kapının ticari potansiyeli büyüyecektir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 19 – HATAY KÜLTÜR
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s19">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);"><div class="dot hatay-dot"></div><span style="color:#ffaa80;">Hatay · Slayt 5 / 10</span></div>
+    <h2>Kültür ve Sanat</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>🕌🕍⛪ Dinler Arası Yaşam</h3>
+          <p>Hatay'da Sünnî ve Alevî Müslümanlar, Rum Ortodoks Hristiyanlar, Ermeni Hristiyanlar ve Süryani topluluklar bir arada yaşamaktadır. Onlarca kilise, camii ve sinagog bir arada bulunmakta; dinlerarası diyalog şehrin gündelik dokusuna işlemiş durumdadır. Bu birlikte yaşama kültürü, Hatay'ı Türkiye'de eşsiz kılmaktadır.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🎭 Geleneksel Sanatlar</h3>
+          <p>Arap ve Türk halk müziğinin sentezi olan Hatay ezgileri, bölgenin müzik kimliğini oluşturmaktadır. Geleneksel el nakışları, sedef işlemeciliği ve kil kap yapımı yaşatılmaya devam etmektedir.</p>
+        </div>
+      </div>
+      <div>
+        <div class="content-card">
+          <h3>🏺 Mozaik Sanatı</h3>
+          <p>Antakya Mozaik Müzesi, dünyanın en büyük mozaik koleksiyonlarından birine ev sahipliği yapmaktadır. MS 2.–5. yüzyıllardan kalma bu eserler, antik Antioch'un zenginliğini ve sanatsal inceliğini belgeleyen en önemli kaynaklardan biridir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🎪 Festivaller</h3>
+          <p>Hatay Kültür ve Sanat Festivali, Altın Portakal gibi büyük festivallere de ilham veren programıyla uluslararası tanınırlık kazanmaktadır. Her yıl düzenlenen <em>Hatay Gastronomi Festivali</em> ise şehrin mutfak kimliğini dünyaya tanıtmaktadır.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 20 – HATAY TURİSTİK YERLER
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s20">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);"><div class="dot hatay-dot"></div><span style="color:#ffaa80;">Hatay · Slayt 6 / 10</span></div>
+    <h2>Turistik Alanlar</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3">
+      <div class="card" style="border-top:3px solid #ff6b35;">
+        <div class="icon-badge">🏛️</div>
+        <h3>Antakya Mozaik Müzesi</h3>
+        <p>Dünyanın en büyük mozaik müzelerinden biri. Roma ve Bizans dönemlerine ait eşsiz eserleri barındıran bu yapı, dünyadan araştırmacı ve turist çekmektedir.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #e8c97a;">
+        <div class="icon-badge">⛪</div>
+        <h3>Aziz Petrus Kilisesi</h3>
+        <p>Dünyanın ilk Hristiyan kiliselerinden olan ve kayaya oyulmuş bu tarihi yapıda Hz. Petrus'un ilk vaazlarını verdiği rivayet edilir. Türkiye'nin en kutsal Hristiyan mekânlarından biridir.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #2ecc71;">
+        <div class="icon-badge">🌿</div>
+        <h3>Harbiye Şelaleleri</h3>
+        <p>Antik dönemde Daphne olarak bilinen bu doğa harikası, bol suyuyla beslenen şelaleleri ve serin sık ormanlarıyla hem tarihî hem doğal bir cennet sunmaktadır.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #9b59b6;">
+        <div class="icon-badge">🌋</div>
+        <h3>Titus Tüneli</h3>
+        <p>Roma İmparatoru Vespasianus döneminde MS 70'te inşa edilen bu devasa tünel mühendisliği eseri, antik çağın görkemli altyapı projelerinden biri olarak ziyaretçilere kapılarını açmaktadır.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #3498db;">
+        <div class="icon-badge">🏖️</div>
+        <h3>Çevlik & Samandağ Plajları</h3>
+        <p>Hatay'ın Akdeniz kıyısı; temiz sular, sakin plajlar ve balıkçı köyüyle İskenderun Körfezi'nin en güzel noktalarından birini sunmaktadır.</p>
+      </div>
+      <div class="card" style="border-top:3px solid #e74c3c;">
+        <div class="icon-badge">🏙️</div>
+        <h3>Antakya Eski Çarşı</h3>
+        <p>Yüzlerce yıllık geçmişiyle Antakya çarşısı; baharatçılar, sabuncullar ve el yapımı ürün satan esnafıyla kentte yaşayan tüm kültürlerin izlerini taşıyan büyüleyici bir labirenttir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 21 – HATAY EĞİTİM
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s21">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);"><div class="dot hatay-dot"></div><span style="color:#ffaa80;">Hatay · Slayt 7 / 10</span></div>
+    <h2>Eğitim ve Üniversiteler</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>🎓 Hatay Mustafa Kemal Üniversitesi</h3>
+          <p>1992 yılında kurulan Hatay Mustafa Kemal Üniversitesi (MKÜ), ilin tek devlet üniversitesidir. Yaklaşık <span class="num-hl">40.000 öğrenci</span> kapasitesiyle; ziraat, mühendislik, tıp, güzel sanatlar ve eğitim fakülteleriyle hizmet vermektedir. Özellikle Ziraat Fakültesi Akdeniz tarım araştırmalarında bölgesel bir merkez niteliği taşımaktadır.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>📚 Öne Çıkan Bölümler</h3>
+          <ul style="list-style:disc;padding-left:18px;">
+            <li>Ziraat Fakültesi (zeytinyağı ve narenciye araştırmaları)</li>
+            <li>Tıp Fakültesi</li>
+            <li>Mühendislik & Mimarlık Fakültesi</li>
+            <li>Güzel Sanatlar ve Arkeoloji Bölümleri</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);margin-bottom:16px;">
+          <span class="stat-number" style="color:#ffaa80;">40 K+</span>
+          <span class="stat-label">Üniversite Öğrenci Sayısı</span>
+        </div>
+        <div class="content-card">
+          <h3>🏫 K–12 Eğitim</h3>
+          <p>Hatay'da pek çok Anadolu Lisesi, İmam Hatip Lisesi ve Meslek Lisesi faaliyet göstermektedir. Öte yandan 2023 depremleri bazı okul binalarını ciddi biçimde hasar gördürerek eğitim sistemini sekteye uğratmıştır; hükümet ve uluslararası yardımlarla yeniden yapılanma sürmektedir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🔬 Akademik Araştırmalar</h3>
+          <p>MKÜ Arkeoloji Bölümü, bölgedeki kazı çalışmalarıyla uluslararası ortaklıklar kurmaktadır. Akdeniz iklim değişikliği ve çevre araştırmaları da üniversitenin öncelikli araştırma alanları arasındadır.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 22 – HATAY YAŞAM TARZI
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s22">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);"><div class="dot hatay-dot"></div><span style="color:#ffaa80;">Hatay · Slayt 8 / 10</span></div>
+    <h2>Yaşam Tarzı ve Mutfak</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-2">
+      <div>
+        <div class="content-card">
+          <h3>🍽️ Hatay Mutfağı – Türkiye'nin En Zengin Sofrası</h3>
+          <p>Hatay mutfağı, Türkiye'nin en fazla çeşide sahip ve en prestijli bölgesel mutfaklarından biri olarak kabul görmektedir. Hummus, muhammara, Antakya künefesi, oruk (içli köfte), zeytin bazlı mezeler ve küp kebabı bu mutfağın ikonik lezzetleridir. Baharat kullanımı; Arap, Suriye ve Osmanlı etkileriyle şekillenmiş özgün bir karmaşıklık içermektedir.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🤝 Toplumsal Yaşam</h3>
+          <p>Hatay'ın toplumsal hayatı, aile ve komşuluk ilişkilerinin güçlü olduğu Akdeniz geleneğine dayanmaktadır. Farklı dinî toplulukların bir arada yaşaması, günlük yaşamda alışılmışın ötesinde bir tolerans ve hoşgörü kültürü doğurmuştur.</p>
+        </div>
+      </div>
+      <div>
+        <div class="content-card">
+          <h3>🏖️ Doğa ve Rekreasyon</h3>
+          <p>Hatay sakinleri; Amanos Dağları'nda doğa yürüyüşü, Akdeniz plajlarında yüzme ve Asi Nehri kıyısındaki köylerde gönüllü turizm gibi çeşitli rekreasyon seçeneklerinden yararlanmaktadır. İklim sayesinde açık hava aktiviteleri yılın büyük bölümünde mümkündür.</p>
+        </div>
+        <div class="content-card" style="margin-top:0;">
+          <h3>🛍️ Pazar ve Ticaret</h3>
+          <p>Geleneksel pazar kültürü Hatay yaşamının ayrılmaz bir parçasıdır. Antakya'nın haftalık kurullan pazarlarında zeytin, baharat, el işi ürünler ve taze gıdalar alınabilmektedir. Sabun yapımı geleneği de sürdürülmekte ve turistik ürün olarak satılmaktadır.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 23 – HATAY GENEL ÖZET
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-hatay" id="s23">
+  <div class="slide-inner">
+    <div class="city-tag" style="background:rgba(255,107,53,0.15);border-color:rgba(255,107,53,0.35);"><div class="dot hatay-dot"></div><span style="color:#ffaa80;">Hatay · Genel Özet</span></div>
+    <h2>Hatay – Genel Özet</h2>
+    <div class="divider"></div>
+    <div class="card-grid card-grid-3" style="margin-bottom:18px;">
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">5.000+</span><span class="stat-label">Yıllık Tarih</span></div>
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">10+</span><span class="stat-label">Medeniyetin Yurdu</span></div>
+      <div class="stat-box" style="background:rgba(255,107,53,0.12);border-color:rgba(255,107,53,0.3);"><span class="stat-number" style="color:#ffaa80;">3</span><span class="stat-label">Ana Din</span></div>
+    </div>
+    <div class="card-grid card-grid-2">
+      <div class="content-card">
+        <h3>Güçlü Yönler</h3>
+        <ul class="pro-list">
+          <li>Dünyanın en köklü kültürel miraslarından birine sahip</li>
+          <li>Eşsiz dinlerarası hoşgörü ve çok kültürlü yaşam</li>
+          <li>İskenderun Limanı ile büyük sanayi ve ticaret potansiyeli</li>
+          <li>Uluslararası düzeyde tanınan zengin gastronomi</li>
+          <li>Akdeniz iklimi ve doğa çeşitliliği</li>
+          <li>Arkeolojik turizm açısından Türkiye'de eşsiz konum</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h3>Gelişim Alanları</h3>
+        <ul class="con-list">
+          <li>2023 depremi sonrası yeniden yapılanma süreci</li>
+          <li>Suriye sınırına yakınlıktan kaynaklanan güvenlik algısı</li>
+          <li>Mülteci yoğunluğunun yarattığı sosyal baskılar</li>
+          <li>Altyapı yatırımlarının yetersizliği (deprem öncesi ve sonrası)</li>
+          <li>Ekonomik gelişmişlik endeksinin Türkiye ortalamasının altında olması</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote-box" style="margin-top:10px;">
+      Hatay; medeniyetlerin hiçbir zaman birbirine düşman olmadığını, aksine iç içe geçerek zenginleştiğini gösteren yaşayan bir örnek olarak tarihe tanıklık etmektedir.
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 24 – KARŞILAŞTIRMA: NÜFUS
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s24">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm I</div>
+      <h2>Nüfus Karşılaştırması</h2>
+      <div class="divider center"></div>
+    </div>
+    <table class="compare-table" style="margin-bottom:20px;">
+      <thead>
+        <tr>
+          <th>Gösterge</th>
+          <th style="color:#7dc8ff;">Edirne</th>
+          <th style="color:#ffaa80;">Hatay</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Toplam Nüfus (2023)</td><td>~417.000</td><td>~1.680.000</td></tr>
+        <tr><td>İlçe Merkezi Nüfusu</td><td>~179.000 (Merkez)</td><td>~530.000 (Antakya)</td></tr>
+        <tr><td>Nüfus Yoğunluğu</td><td>68,4 kişi/km²</td><td>310,8 kişi/km²</td></tr>
+        <tr><td>Medyan Yaş</td><td>~40,2</td><td>~28,4</td></tr>
+        <tr><td>On Yıllık Büyüme</td><td>+%3,2</td><td>+%8,5</td></tr>
+        <tr><td>Kentleşme Oranı</td><td>%78</td><td>%72</td></tr>
+      </tbody>
+    </table>
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <h3>📊 Değerlendirme</h3>
+        <p>Hatay, Edirne'ye kıyasla <span class="num-hl">4 kat daha kalabalık</span> bir nüfusa sahiptir. Hatay'ın genç medyan yaşı dinamik bir işgücü profili sunarken, Edirne'nin görece yaşlı nüfusu emeklilik ve hizmet ekonomisini ön plana çıkarmaktadır.</p>
+      </div>
+      <div class="card">
+        <h3>🔍 Yorumlama</h3>
+        <p>Hatay'daki Suriyeli mülteci nüfusu istatistikleri belirsizleştirmektedir. Edirne'de ise üniversite öğrencileri yıl içinde 50.000 kişilik geçici bir nüfus artışına yol açmaktadır; bu rakam kent demografisini önemli ölçüde etkilemektedir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 25 – KARŞILAŞTIRMA: EKONOMİ
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s25">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm II</div>
+      <h2>Ekonomik Karşılaştırma</h2>
+      <div class="divider center"></div>
+    </div>
+    <table class="compare-table" style="margin-bottom:20px;">
+      <thead>
+        <tr>
+          <th>Ekonomik Gösterge</th>
+          <th style="color:#7dc8ff;">Edirne</th>
+          <th style="color:#ffaa80;">Hatay</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Tahmini GSYH</td><td>~2,1 milyar $</td><td>~4,8 milyar $</td></tr>
+        <tr><td>Kişi Başı GSYH</td><td>~5.035 $</td><td>~2.857 $</td></tr>
+        <tr><td>Baskın Sektör</td><td>Tarım, ticaret, turizm</td><td>Sanayi, tarım, hizmetler</td></tr>
+        <tr><td>En Büyük İşveren</td><td>Tarım, kamu, üniversite</td><td>İSDEMİR-ICDAS (demir-çelik)</td></tr>
+        <tr><td>İhracat Kapısı</td><td>Kapıkule Kara Sınır Kapısı</td><td>İskenderun Deniz Limanı</td></tr>
+        <tr><td>İşsizlik Oranı</td><td>~%8,4</td><td>~%13,2</td></tr>
+        <tr><td>OSB Sayısı</td><td>1</td><td>3</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-bar">
+      <p><span class="num-hl">Temel Bulgu:</span> Hatay'ın toplam GSYH'si Edirne'nin yaklaşık 2,3 katıdır. Ancak Edirne'nin kişi başına düşen GSYH'si, nüfus farkı nedeniyle belirgin biçimde daha yüksektir. Bu durum, iki ilin ekonomik modelinin yapısal olarak birbirinden ayrıştığını ortaya koymaktadır.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 26 – KARŞILAŞTIRMA: TURİZM
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s26">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm III</div>
+      <h2>Turizm Karşılaştırması</h2>
+      <div class="divider center"></div>
+    </div>
+    <table class="compare-table" style="margin-bottom:18px;">
+      <thead>
+        <tr>
+          <th>Turizm Göstergesi</th>
+          <th style="color:#7dc8ff;">Edirne</th>
+          <th style="color:#ffaa80;">Hatay</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Yıllık Ziyaretçi Sayısı</td><td>~500.000 – 700.000</td><td>~1,2 – 2 Milyon</td></tr>
+        <tr><td>Ana Çekim Unsuru</td><td>Osmanlı mimarisi, Kırkpınar</td><td>Antik mozaikler, mozaik müzesi</td></tr>
+        <tr><td>Uluslararası Tanınırlık</td><td>UNESCO Selimiye (1 alan)</td><td>Mozaik Müzesi + Aziz Petrus</td></tr>
+        <tr><td>Ortalama Geceleme Süresi</td><td>1,5 gece</td><td>2,4 gece</td></tr>
+        <tr><td>Turizm Türleri</td><td>Kültür, tarih, gezi</td><td>Kültür, arkeoloji, gastronomi, inanç</td></tr>
+        <tr><td>Otel Kapasitesi</td><td>Orta düzey</td><td>Geniş ve çeşitli</td></tr>
+      </tbody>
+    </table>
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <h3>🏆 Edirne Avantajı</h3>
+        <p>Selimiye Camii'nin UNESCO statüsü ve Kırkpınar'ın IMH listesindeki yeri, Edirne'ye dünya çapında bir marka değeri kazandırmaktadır. Edirne, büyük Avrupa merkezlerinden kolayca ulaşılabilir konumdadır.</p>
+      </div>
+      <div class="card">
+        <h3>🏆 Hatay Avantajı</h3>
+        <p>Gastronomi turizmi ve çoklu arkeolojik cazibe merkezleri, daha uzun konaklamalara ve yüksek harcamalara zemin hazırlamaktadır. Titus Tüneli, Harbiye Şelaleleri ve Aziz Petrus Kilisesi kombinasyonu rakipsiz bir çeşitlilik sunar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 27 – KARŞILAŞTIRMA: YAŞAM KALİTESİ
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s27">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm IV</div>
+      <h2>Yaşam Kalitesi Karşılaştırması</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="card" style="margin-bottom:20px;padding:24px 28px;">
+      <h3 style="margin-bottom:16px;">Performans Skoru (100 üzerinden)</h3>
+      <div class="score-row"><div class="score-label">🏡 Konut Erişilebilirliği</div><div class="score-bar-bg"><div class="score-bar-fill bar-edirne" style="width:80%"></div></div><div class="score-val" style="color:#7dc8ff;">80</div><div class="score-bar-bg"><div class="score-bar-fill bar-hatay" style="width:55%"></div></div><div class="score-val" style="color:#ffaa80;">55</div></div>
+      <div class="score-row"><div class="score-label">🏥 Sağlık Altyapısı</div><div class="score-bar-bg"><div class="score-bar-fill bar-edirne" style="width:75%"></div></div><div class="score-val" style="color:#7dc8ff;">75</div><div class="score-bar-bg"><div class="score-bar-fill bar-hatay" style="width:60%"></div></div><div class="score-val" style="color:#ffaa80;">60</div></div>
+      <div class="score-row"><div class="score-label">🛣️ Ulaşım</div><div class="score-bar-bg"><div class="score-bar-fill bar-edirne" style="width:72%"></div></div><div class="score-val" style="color:#7dc8ff;">72</div><div class="score-bar-bg"><div class="score-bar-fill bar-hatay" style="width:65%"></div></div><div class="score-val" style="color:#ffaa80;">65</div></div>
+      <div class="score-row"><div class="score-label">🌿 Çevre Kalitesi</div><div class="score-bar-bg"><div class="score-bar-fill bar-edirne" style="width:78%"></div></div><div class="score-val" style="color:#7dc8ff;">78</div><div class="score-bar-bg"><div class="score-bar-fill bar-hatay" style="width:70%"></div></div><div class="score-val" style="color:#ffaa80;">70</div></div>
+      <div class="score-row"><div class="score-label">🎭 Kültürel Yaşam</div><div class="score-bar-bg"><div class="score-bar-fill bar-edirne" style="width:70%"></div></div><div class="score-val" style="color:#7dc8ff;">70</div><div class="score-bar-bg"><div class="score-bar-fill bar-hatay" style="width:82%"></div></div><div class="score-val" style="color:#ffaa80;">82</div></div>
+      <div class="score-row"><div class="score-label">🍽️ Gastronomi</div><div class="score-bar-bg"><div class="score-bar-fill bar-edirne" style="width:65%"></div></div><div class="score-val" style="color:#7dc8ff;">65</div><div class="score-bar-bg"><div class="score-bar-fill bar-hatay" style="width:92%"></div></div><div class="score-val" style="color:#ffaa80;">92</div></div>
+      <div class="score-row"><div class="score-label">🔒 Güvenlik Algısı</div><div class="score-bar-bg"><div class="score-bar-fill bar-edirne" style="width:82%"></div></div><div class="score-val" style="color:#7dc8ff;">82</div><div class="score-bar-bg"><div class="score-bar-fill bar-hatay" style="width:50%"></div></div><div class="score-val" style="color:#ffaa80;">50</div></div>
+    </div>
+    <p style="text-align:center;font-size:12px;color:rgba(255,255,255,0.4);letter-spacing:2px;">🟦 EDİRNE &nbsp;&nbsp;&nbsp; 🟥 HATAY &nbsp;&nbsp;&nbsp; (Tahmini değerlendirme, 0–100 ölçeği)</p>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 28 – KARŞILAŞTIRMA: EĞİTİM
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s28">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm V</div>
+      <h2>Eğitim Karşılaştırması</h2>
+      <div class="divider center"></div>
+    </div>
+    <table class="compare-table" style="margin-bottom:18px;">
+      <thead>
+        <tr>
+          <th>Eğitim Göstergesi</th>
+          <th style="color:#7dc8ff;">Edirne</th>
+          <th style="color:#ffaa80;">Hatay</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Devlet Üniversitesi</td><td>Trakya Üniversitesi (1982)</td><td>Hatay Mustafa Kemal Üni. (1992)</td></tr>
+        <tr><td>Öğrenci Sayısı</td><td>~50.000</td><td>~40.000</td></tr>
+        <tr><td>Fakülte Sayısı</td><td>17</td><td>14</td></tr>
+        <tr><td>Yükseköğretim Oranı</td><td>%31 (Türkiye üstü)</td><td>%22 (Türkiye altı)</td></tr>
+        <tr><td>Araştırma Odağı</td><td>Tarım, tıp, mühendislik</td><td>Arkeoloji, ziraat, çevre</td></tr>
+        <tr><td>Okuryazarlık Oranı</td><td>%95,8</td><td>%91,3</td></tr>
+        <tr><td>Lise Mezuniyet Oranı</td><td>%88</td><td>%79</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight-bar">
+      <p><span class="num-hl">Sonuç:</span> Edirne, yükseköğretim erişimi ve okuryazarlık oranları bakımından Hatay'ın önündedir. Bu fark, Edirne'nin üniversite şehri kimliğinin yanı sıra Batı Trakya'nın görece yüksek sosyoekonomik düzeyini yansıtmaktadır.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 29 – KARŞILAŞTIRMA: KÜLTÜR
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s29">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm VI</div>
+      <h2>Kültürel Karşılaştırma</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="card-grid card-grid-2">
+      <div class="content-card">
+        <h3 style="color:#7dc8ff;">Edirne – Osmanlı Başkentinin Mirası</h3>
+        <p>Edirne kültürü; Osmanlı İmparatorluğu'nun erken dönem başkentliğinden miras kalan anıtsal mimari, saray geleneği ve İslam sanatının en olgun örnekleriyle şekillenmiştir. Kırkpınar yağlı güreşleri ile Trakya halk müziği, bu kültürün canlı kalan iki temel unsurudur.</p>
+        <ul class="pro-list" style="margin-top:10px;">
+          <li>UNESCO onaylı mimari miras</li>
+          <li>IMH listesinde Kırkpınar</li>
+          <li>Osmanlı-Trakya halk sanatları</li>
+          <li>Akademik ve öğrenci yaşamı</li>
+        </ul>
+      </div>
+      <div class="content-card">
+        <h3 style="color:#ffaa80;">Hatay – Medeniyetlerin Kavşağı</h3>
+        <p>Hatay'ın kültürü, Türk, Arap, Ermeni, Rum ve Süryani toplulukların yüzyıllar boyunca birbirine ördüğü rengarenk bir dokudur. Birden fazla dili ve dini barındıran bu yapı, Hatay'ı Türkiye'nin en özgün kültürel laboratuvarı konumuna taşımaktadır.</p>
+        <ul class="pro-list" style="margin-top:10px;">
+          <li>Aktif çok dinli topluluklar</li>
+          <li>Mozaik sanatı dünya mirası</li>
+          <li>UNESCO Gastronomi ağı üyesi</li>
+          <li>Roma, Bizans ve Osmanlı katmanları</li>
+        </ul>
+      </div>
+    </div>
+    <div class="highlight-bar" style="margin-top:14px;">
+      <p><span class="num-hl">Kültürel Derinlik:</span> Edirne'nin kültürü Osmanlı kimliği üzerine inşa edilmişken, Hatay medeniyetlerin çakışmasından doğan eşsiz bir kültürel çeşitliliği temsil etmektedir. Her ikisi de Türkiye'nin kültürel zenginliğinin farklı boyutlarını örneklemektedir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 30 – KARŞILAŞTIRMA: ALTYAPI
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s30">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm VII</div>
+      <h2>Altyapı Karşılaştırması</h2>
+      <div class="divider center"></div>
+    </div>
+    <table class="compare-table" style="margin-bottom:18px;">
+      <thead>
+        <tr>
+          <th>Altyapı Unsuru</th>
+          <th style="color:#7dc8ff;">Edirne</th>
+          <th style="color:#ffaa80;">Hatay</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Havalimanı</td><td>Hayır (İstanbul ~2,5s)</td><td>Hatay Havalimanı (aktif)</td></tr>
+        <tr><td>Liman</td><td>Hayır</td><td>İskenderun Limanı (büyük)</td></tr>
+        <tr><td>Demiryolu</td><td>Evet (Avrupa bağlantısı)</td><td>Sınırlı</td></tr>
+        <tr><td>Otoyol</td><td>O-3 (İstanbul bağlantısı)</td><td>O-52 (Adana bağlantısı)</td></tr>
+        <tr><td>Fiber İnternet</td><td>Orta düzey</td><td>Orta düzey</td></tr>
+        <tr><td>Organize Sanayi</td><td>1 OSB</td><td>3 OSB (İskenderun dahil)</td></tr>
+        <tr><td>Deprem Riski</td><td>Düşük-Orta</td><td>Çok Yüksek (DAFZ fayı)</td></tr>
+      </tbody>
+    </table>
+    <div class="card-grid card-grid-2">
+      <div class="card">
+        <h3>🚂 Edirne – Kara Odaklı</h3>
+        <p>Avrupa ile kara ve demir yolu bağlantısı mükemmel olmakla birlikte, doğrudan hava bağlantısı bulunmamaktadır. Bu durum uluslararası erişimi görece zorlaştırmaktadır.</p>
+      </div>
+      <div class="card">
+        <h3>✈️ Hatay – Çok Modlu</h3>
+        <p>Kendi havalimanı ve büyük limanıyla Hatay, çok modlu ulaşım altyapısına sahiptir. Ne var ki 2023 depreminin altyapı üzerindeki yıkıcı etkisi onarım çalışmalarını uzun soluklu kılmıştır.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 31 – AVANTAJLAR
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s31">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm VIII</div>
+      <h2>Avantajlar Karşılaştırması</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="pro-con-grid">
+      <div class="content-card" style="border:1px solid rgba(74,158,255,0.3);">
+        <h3 style="color:#7dc8ff;">✅ Edirne'nin Avantajları</h3>
+        <ul class="pro-list" style="margin-top:12px;">
+          <li>Avrupa'ya coğrafi yakınlık ve erişim</li>
+          <li>UNESCO Dünya Mirası ile güçlü turizm markası</li>
+          <li>Türkiye'nin en eski spor etkinliği: Kırkpınar</li>
+          <li>Trakya Üniversitesi'nin yarattığı bilgi ekonomisi</li>
+          <li>Kişi başına düşen gelir Hatay'dan yüksek</li>
+          <li>Düşük yaşam maliyeti (konut, gıda)</li>
+          <li>Güvenli ve sakin kentsel çevre</li>
+          <li>Uluslararası kara ticaretinden elde edilen sürekli gelir</li>
+          <li>Trakya'nın verimli tarım arazileri</li>
+        </ul>
+      </div>
+      <div class="content-card" style="border:1px solid rgba(255,107,53,0.3);">
+        <h3 style="color:#ffaa80;">✅ Hatay'ın Avantajları</h3>
+        <ul class="pro-list" style="margin-top:12px;">
+          <li>İskenderun Limanı ile büyük ölçekli sanayi kapasitesi</li>
+          <li>Dünyanın en zengin arkeolojik miraslarından biri</li>
+          <li>UNESCO Gastronomi Şehri adaylığı ve dünya mutfak markası</li>
+          <li>Akdeniz ikliminin sunduğu yaşam konfor</li>
+          <li>Çok kültürlü toplumsal yapı ve kozmopolit kimlik</li>
+          <li>Genç ve büyüyen nüfus = dinamik iş gücü</li>
+          <li>Kendi havalimanı ve çok modlu ulaşım</li>
+          <li>Zeytinyağı, narenciye ile tarımsal ihracat potansiyeli</li>
+          <li>Suriye ile yeniden entegrasyon sürecinin uzun vadeli ticari avantajları</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 32 – DEZAVANTAJLAR
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s32">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm IX</div>
+      <h2>Dezavantajlar Karşılaştırması</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="pro-con-grid">
+      <div class="content-card" style="border:1px solid rgba(74,158,255,0.3);">
+        <h3 style="color:#7dc8ff;">⚠️ Edirne'nin Dezavantajları</h3>
+        <ul class="con-list" style="margin-top:12px;">
+          <li>Nüfus büyümesi son derece yavaş, genç göçü devam ediyor</li>
+          <li>Doğrudan hava bağlantısı bulunmuyor</li>
+          <li>Ekonomi tarıma fazlasıyla bağımlı</li>
+          <li>Sanayi sektörü sınırlı çeşitlilikte</li>
+          <li>Yüksek işsizlik (özellikle genç nüfusta)</li>
+          <li>Bulgaristan ve Yunanistan ile sınırın yarattığı güvenlik riski</li>
+          <li>Küçük şehir ekonomisinin kısıtlı yatırım çekme kapasitesi</li>
+          <li>Kışları sert ve uzun geçen iklim</li>
+        </ul>
+      </div>
+      <div class="content-card" style="border:1px solid rgba(255,107,53,0.3);">
+        <h3 style="color:#ffaa80;">⚠️ Hatay'ın Dezavantajları</h3>
+        <ul class="con-list" style="margin-top:12px;">
+          <li>2023 depremi büyük can kaybı ve altyapı yıkımına yol açtı</li>
+          <li>Suriye sınırına yakınlık güvenlik algısını olumsuz etkiliyor</li>
+          <li>Mülteci yoğunluğu sosyal hizmetler üzerinde baskı oluşturuyor</li>
+          <li>Kişi başına düşen gelir Edirne'nin belirgin altında</li>
+          <li>İşsizlik oranı Türkiye ortalamasının üzerinde</li>
+          <li>Düzensiz kentleşme ve plansız yapılaşma</li>
+          <li>Deprem riski kalıcı bir güvenlik sorunu olmaya devam ediyor</li>
+          <li>Yeniden yapılanma sürecinin uzun ve maliyetli olması</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 33 – GENEL DEĞERLENDİRME
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s33">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Bölüm X</div>
+      <h2>Genel Değerlendirme</h2>
+      <div class="divider center"></div>
+    </div>
+    <div class="verdict-row" style="margin-bottom:20px;">
+      <div class="verdict-box verdict-e">
+        <div class="vc-name">Edirne</div>
+        <div class="vc-text">Derin Osmanlı mirası, sakin yaşam kalitesi ve Avrupa'ya yakınlığıyla küçük ölçekli ama dengeli bir kent ekonomisi sunan Edirne; özellikle emekliler, akademisyenler ve düşük maliyetli yaşam arayanlar için cazip bir tercih noktasıdır.</div>
+      </div>
+      <div class="verdict-box verdict-h">
+        <div class="vc-name">Hatay</div>
+        <div class="vc-text">Binlerce yıllık arkeolojik mirasıyla, çok kültürlü toplum yapısıyla ve büyük ölçekli sanayi tesisleriyle Hatay; Türkiye'nin en özgün illerinden biridir. Deprem sonrası yeniden yapılanma süreci uzun vadeli potansiyelini daha da artıracaktır.</div>
+      </div>
+    </div>
+    <div class="content-card">
+      <h3>🔍 Akademik Yorum</h3>
+      <p>Her iki il de Türkiye'nin sınır boyundaki tarihin ve kültürün ne denli çeşitli bir görünüm sergilediğini örneklemektedir. Edirne, tutarlı ve öngörülebilir bir kalkınma patikasında ilerlerken; Hatay daha yüksek riskler barındırmakla birlikte kültürel derinlik, ekonomik potansiyel ve coğrafi çeşitlilik açısından daha büyük bir ivme taşımaktadır. İki şehrin karşılaştırılması, basit bir üstünlük sıralamasının çok ötesinde yapısal ve tarihsel farklılıkları gözler önüne sermektedir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 34 – ÖZET TABLO
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-compare" id="s34">
+  <div class="slide-inner">
+    <div class="section-header">
+      <div class="slide-label">Karşılaştırmalı Analiz · Özet</div>
+      <h2>Kapsamlı Özet Tablo</h2>
+      <div class="divider center"></div>
+    </div>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Kategori</th>
+          <th style="color:#7dc8ff;">Edirne</th>
+          <th style="color:#ffaa80;">Hatay</th>
+          <th>Üstün Olan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Nüfus</td><td>417.000</td><td>1.680.000</td><td style="color:#ffaa80;">Hatay ✦</td></tr>
+        <tr><td>GSYH (Toplam)</td><td>~2,1 milyar $</td><td>~4,8 milyar $</td><td style="color:#ffaa80;">Hatay ✦</td></tr>
+        <tr><td>Kişi Başı Gelir</td><td>~5.035 $</td><td>~2.857 $</td><td style="color:#7dc8ff;">Edirne ✦</td></tr>
+        <tr><td>Eğitim Erişimi</td><td>Yüksek</td><td>Orta</td><td style="color:#7dc8ff;">Edirne ✦</td></tr>
+        <tr><td>Tarihî Derinlik</td><td>2.600+ yıl</td><td>5.000+ yıl</td><td style="color:#ffaa80;">Hatay ✦</td></tr>
+        <tr><td>Turizm Potansiyeli</td><td>Yüksek</td><td>Çok Yüksek</td><td style="color:#ffaa80;">Hatay ✦</td></tr>
+        <tr><td>Güvenlik Algısı</td><td>İyi</td><td>Orta</td><td style="color:#7dc8ff;">Edirne ✦</td></tr>
+        <tr><td>Ulaşım Altyapısı</td><td>Orta (Kara üstün)</td><td>İyi (Çok modlu)</td><td style="color:#ffaa80;">Hatay ✦</td></tr>
+        <tr><td>Gastronomi</td><td>İyi</td><td>Olağanüstü</td><td style="color:#ffaa80;">Hatay ✦</td></tr>
+        <tr><td>Yaşam Maliyeti</td><td>Düşük</td><td>Orta</td><td style="color:#7dc8ff;">Edirne ✦</td></tr>
+        <tr><td>Sanayi Kapasitesi</td><td>Orta</td><td>Yüksek</td><td style="color:#ffaa80;">Hatay ✦</td></tr>
+        <tr><td>Kültürel Çeşitlilik</td><td>Orta</td><td>Olağanüstü</td><td style="color:#ffaa80;">Hatay ✦</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     SLIDE 35 – SONUÇ
+════════════════════════════════════════════════════════ -->
+<section class="slide bg-end" id="s35">
+  <div class="slide-inner" style="text-align:center;">
+    <div class="slide-label" style="text-align:center;">Sonuç ve Genel Yorum</div>
+    <h2 style="font-size:clamp(28px,4vw,52px);">İki Sınır Şehri, İki Farklı Dünya</h2>
+    <div class="divider center"></div>
+    <div class="card-grid card-grid-2" style="margin-bottom:24px;text-align:left;">
+      <div class="content-card">
+        <h3>Edirne İçin Sonuç</h3>
+        <p>Edirne, Osmanlı tarihinin ve Trakya kültürünün içten içe hissedildiği, durağan ama anlamlı bir kentsel yaşam sunmaktadır. UNESCO mirası Selimiye Camii ve Kırkpınar güreşleriyle dünya çapında tanınan şehir; düşük yaşam maliyeti, üniversite enerjisi ve Avrupa'ya olan yakınlığıyla geleceğe güvenle bakabilecek bir potansiyel taşımaktadır. Büyük ölçekli sanayileşmekten ziyade kültür ve turizm üzerine inşa edilen bir ekonomik model Edirne için en makul yol haritasını çizmektedir.</p>
+      </div>
+      <div class="content-card">
+        <h3>Hatay İçin Sonuç</h3>
+        <p>Hatay, binlerce yıllık medeniyet birikimini bugünün dinamik sanayi kapasitesiyle harmanlayan nadide bir kenttir. 2023 depremi derin yaralar açmış olsa da bu şehrin yeniden ayağa kalkma azmi tarihsel bir bilinçle beslenecektir. Gastronomi, arkeoloji ve çok kültürlü kimliğiyle Hatay; Türkiye'nin ve dünyanın giderek daha fazla dikkat edeceği bir şehir olmaya devam edecektir.</p>
+      </div>
+    </div>
+    <div class="quote-box" style="max-width:720px;margin:0 auto 20px;">
+      "Bir ülkenin iki ucundaki bu iki sınır şehri; Türkiye'nin tarihsel derinliğini, kültürel zenginliğini ve kentsel çeşitliliğini birlikte kavrayabilmek için eşsiz birer mercek işlevi görmektedir."
+    </div>
+    <div class="meta-row">
+      <div class="meta-item"><span class="meta-label">Hazırlayan</span><span class="meta-val">Araştırma Ekibi</span></div>
+      <div class="meta-item"><span class="meta-label">Toplam Slayt</span><span class="meta-val">35</span></div>
+      <div class="meta-item"><span class="meta-label">Tarih</span><span class="meta-val">Ocak 2024</span></div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /presentation -->
+
+
+
+<!-- ── FLOATING YOUTUBE VIDEO ── -->
+<div id="yt-player">
+  <iframe
+    src="https://www.youtube.com/embed/7ghSziUQnhs?autoplay=1&mute=0&loop=1&playlist=7ghSziUQnhs&controls=1"
+    allow="autoplay; encrypted-media"
+    allowfullscreen>
+  </iframe>
+</div>
+<button id="yt-toggle" onclick="hideVideo()" title="Videoyu Gizle">✕</button>
+<button id="yt-show-btn" onclick="showVideo()">▶ Gameplay</button>
+
+<!-- ── NAVİGASYON ── -->
+<div id="nav">
+  <button id="prevBtn" onclick="changeSlide(-1)" disabled>◀ Geri</button>
+  <span id="slide-counter">1 / 35</span>
+  <button id="nextBtn" onclick="changeSlide(1)">İleri ▶</button>
+  <button id="fullscreenBtn" onclick="toggleFullscreen()" title="Tam Ekran">⛶</button>
+</div>
+
+<!-- ── PROGRESS DOTS ── -->
+<div id="progress-dots"></div>
+
+<script>
+  const TOTAL = 35;
+  let current = 0;
+  let isAnimating = false;
+
+  // Build dots
+  const dotsEl = document.getElementById('progress-dots');
+  for (let i = 0; i < TOTAL; i++) {
+    const d = document.createElement('div');
+    d.className = 'pdot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsEl.appendChild(d);
+  }
+
+  function goTo(target) {
+    if (isAnimating || target === current || target < 0 || target >= TOTAL) return;
+    isAnimating = true;
+
+    const slides = document.querySelectorAll('.slide');
+    const dir = target > current ? 1 : -1;
+
+    slides[current].classList.add('exit-left');
+    slides[current].classList.remove('active');
+
+    setTimeout(() => {
+      slides[current].classList.remove('exit-left');
+      current = target;
+      slides[current].classList.add('active');
+
+      updateUI();
+      isAnimating = false;
+    }, 300);
+  }
+
+  function changeSlide(dir) { goTo(current + dir); }
+
+  function updateUI() {
+    document.getElementById('slide-counter').textContent = (current + 1) + ' / ' + TOTAL;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === TOTAL - 1;
+
+    document.querySelectorAll('.pdot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') changeSlide(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   changeSlide(-1);
+  });
+
+  // Video toggle (gizle/göster)
+  let videoVisible = true;
+  function toggleVideo() {
+    const vid = document.getElementById('floating-video');
+    const btn = document.getElementById('video-toggle');
+    const iframe = vid.querySelector('iframe');
+    videoVisible = !videoVisible;
+    iframe.style.display = videoVisible ? 'block' : 'none';
+    vid.style.width = videoVisible ? '240px' : 'auto';
+    btn.textContent = videoVisible ? 'Gizle' : 'Göster';
+  }
+
+  // Video toggle
+  function hideVideo() {
+    document.getElementById('yt-player').classList.add('hidden');
+    document.getElementById('yt-toggle').style.opacity = '0';
+    document.getElementById('yt-show-btn').classList.add('visible');
+  }
+
+  function showVideo() {
+    document.getElementById('yt-player').classList.remove('hidden');
+    document.getElementById('yt-show-btn').classList.remove('visible');
+  }
+
+  // Fullscreen
+  function toggleFullscreen() {
+    const btn = document.getElementById('fullscreenBtn');
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().then(() => {
+        btn.textContent = '✕';
+        btn.title = 'Tam Ekrandan Çık';
+      });
+    } else {
+      document.exitFullscreen().then(() => {
+        btn.textContent = '⛶';
+        btn.title = 'Tam Ekran';
+      });
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    const btn = document.getElementById('fullscreenBtn');
+    if (!document.fullscreenElement) {
+      btn.textContent = '⛶';
+      btn.title = 'Tam Ekran';
+    }
+  });
+
+  // F tuşu ile de tam ekran
+  document.addEventListener('keydown', e => {
+    if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+  });
+
+  // Touch swipe
+  let touchX = 0;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) changeSlide(dx < 0 ? 1 : -1);
+  });
+</script>
+</body>
+</html>
